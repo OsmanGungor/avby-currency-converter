@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 320px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+    }
+    h3 {
+      margin: 0 0 15px 0;
+      color: #2c3e50;
+      font-size: 18px;
+    }
+    .version {
+      font-size: 10px;
+      color: #95a5a6;
+      margin-left: 5px;
+    }
+    .rate-info {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      color: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .rate-label {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-bottom: 5px;
+    }
+    .rate {
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .rate-small {
+      font-size: 20px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    button:hover {
+      background: #2980b9;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    button:disabled {
+      background: #bdc3c7;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .update-time {
+      font-size: 11px;
+      color: #7f8c8d;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .info {
+      background: #ecf0f1;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      color: #555;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h3>💱 BYN → USD Dönüştürücü <span class="version">v1.5</span></h3>
+  
+  <div class="rate-info">
+    <div class="rate-label">Güncel Döviz Kuru</div>
+    <div class="rate"><span class="rate-small">$1 =</span> <span id="rate">...</span> <span class="rate-small">BYN</span></div>
+  </div>
+  
+  <button id="refresh">🔄 Kuru Yenile</button>
+  
+  <div class="update-time" id="updateTime">Yükleniyor...</div>
+  
+  <div class="info">
+    ✓ av.by sitesindeki fiyatlar otomatik USD'ye çevrilir<br>
+    ✓ Kur her saat başı güncellenir
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
