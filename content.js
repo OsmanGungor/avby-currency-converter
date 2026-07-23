@@ -1,26 +1,26 @@
 (async function() {
   'use strict';
 
-  console.log('AV.BY BYN→USD Converter başlatıldı');
+  console.log('AV.BY BYN→USD Конвертер запущен');
 
-  // Döviz kurunu al
-  let exchangeRate = 0.31; // Varsayılan değer
+  // Получить курс валют
+  let exchangeRate = 0.31; // Значение по умолчанию
   
   try {
     const data = await chrome.storage.local.get(['exchangeRate']);
     if (data.exchangeRate) {
       exchangeRate = data.exchangeRate;
-      console.log('✓ Kur yüklendi: 1 BYN = $' + exchangeRate + ' USD (yani $1 = ' + (1/exchangeRate).toFixed(2) + ' BYN)');
+      console.log('✓ Курс загружен: 1 BYN = $' + exchangeRate + ' USD (т.е. $1 = ' + (1/exchangeRate).toFixed(2) + ' BYN)');
     } else {
-      console.warn('⚠ Kur bulunamadı, varsayılan kullanılıyor');
+      console.warn('⚠ Курс не найден, используется значение по умолчанию');
     }
   } catch (error) {
-    console.error('❌ Kur alınamadı:', error);
+    console.error('❌ Не удалось получить курс:', error);
   }
 
-  // Fiyat elementlerini bul ve dönüştür
+  // Найти и конвертировать цены
   function convertPrices() {
-    // AV.BY'deki fiyat sınıfları
+    // Классы цен на AV.BY
     const priceSelectors = [
       '.listing-item__price',
       '.listing__item-price',
@@ -32,34 +32,34 @@
     let convertedCount = 0;
 
     allElements.forEach(element => {
-      // Zaten dönüştürülmüş mü kontrol et
+      // Проверить, уже конвертировано?
       if (element.dataset.converted === 'true') return;
 
       const text = element.textContent || element.innerText;
       
-      // BYN fiyat formatını bul (örn: "25 000 р." veya "25000 р.")
+      // Найти формат цены BYN (например: "25 000 р." или "25000 р.")
       const priceMatch = text.match(/([\d\s]+)\s*р\.?/i);
       
       if (priceMatch) {
-        // Sayıyı temizle (boşlukları kaldır)
+        // Очистить число (удалить пробелы)
         const cleanNumber = priceMatch[1].replace(/\s/g, '');
         const bynPrice = parseFloat(cleanNumber);
         
         if (!isNaN(bynPrice) && bynPrice > 0) {
-          // USD'ye çevir
+          // Конвертировать в USD
           const usdPrice = Math.round(bynPrice * exchangeRate);
           
-          // Orijinal fiyatı sakla
+          // Сохранить оригинальную цену
           if (!element.dataset.originalPrice) {
             element.dataset.originalPrice = text;
           }
           
-          // Yeni fiyatı göster
+          // Показать новую цену
           const formattedUSD = usdPrice.toLocaleString('en-US');
           const formattedBYN = bynPrice.toLocaleString('ru-RU');
           
-          // Kur bilgisini düzelt: $1 = X BYN
-          const usdToByn = (1 / exchangeRate).toFixed(2);
+          // Информация о курсе: $1 = X BYN
+          const usdToByn = (1 / exchangeRate).toFixed(4);
           
           element.innerHTML = `
             <span style="color: #27ae60; font-weight: bold; font-size: 1.1em;">
@@ -72,8 +72,8 @@
           `;
           
           element.dataset.converted = 'true';
-          // Tooltip'i düzelt
-          element.title = `Orijinal: ${formattedBYN} BYN\nDönüştürülmüş: $${formattedUSD} USD\n\nGüncel Kur: $1 = ${usdToByn} BYN`;
+          // Tooltip на русском
+          element.title = `Оригинал: ${formattedBYN} BYN\nКонвертировано: $${formattedUSD} USD\n\nТекущий курс: $1 = ${usdToByn} BYN`;
           
           convertedCount++;
         }
@@ -81,14 +81,14 @@
     });
 
     if (convertedCount > 0) {
-      console.log(`✓ ${convertedCount} fiyat dönüştürüldü`);
+      console.log(`✓ Конвертировано цен: ${convertedCount}`);
     }
   }
 
-  // İlk dönüştürme
+  // Первая конвертация
   setTimeout(convertPrices, 500);
 
-  // Sayfa değişikliklerini izle (dinamik içerik için)
+  // Следить за изменениями страницы (для динамического контента)
   const observer = new MutationObserver((mutations) => {
     let shouldConvert = false;
     
@@ -108,9 +108,9 @@
     subtree: true
   });
 
-  // Periyodik kontrol
+  // Периодическая проверка
   setInterval(convertPrices, 3000);
 
-  console.log('✓ Fiyat izleyici aktif');
+  console.log('✓ Отслеживание цен активно');
 
 })();

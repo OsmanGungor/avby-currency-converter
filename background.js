@@ -1,9 +1,9 @@
-// Döviz kurunu her 1 saatte bir güncelle
-const UPDATE_INTERVAL = 3600000; // 1 saat
+// Обновлять курс каждый час
+const UPDATE_INTERVAL = 3600000; // 1 час
 
 async function fetchExchangeRate() {
   try {
-    console.log('Döviz kuru alınıyor...');
+    console.log('Получение курса валют...');
     const response = await fetch('https://api.exchangerate-api.com/v4/latest/BYN');
     const data = await response.json();
     const rate = data.rates.USD;
@@ -13,11 +13,11 @@ async function fetchExchangeRate() {
       lastUpdate: Date.now()
     });
     
-    console.log('Döviz kuru güncellendi:', rate);
+    console.log('Курс валют обновлен:', rate);
     return rate;
   } catch (error) {
-    console.error('Döviz kuru alınamadı:', error);
-    // Hata durumunda yaklaşık bir kur kullan
+    console.error('Не удалось получить курс валют:', error);
+    // В случае ошибки использовать приблизительное значение
     const fallbackRate = 0.31;
     await chrome.storage.local.set({
       exchangeRate: fallbackRate,
@@ -27,13 +27,13 @@ async function fetchExchangeRate() {
   }
 }
 
-// Eklenti yüklendiğinde
+// При установке расширения
 chrome.runtime.onInstalled.addListener(async () => {
-  console.log('Eklenti yüklendi');
+  console.log('Расширение установлено');
   await fetchExchangeRate();
 });
 
-// Periyodik güncelleme için alarm oluştur
+// Периодическое обновление
 chrome.runtime.onStartup.addListener(() => {
   chrome.alarms.create('updateRate', { periodInMinutes: 60 });
 });
@@ -44,16 +44,16 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   }
 });
 
-// İlk kurulum
+// Первоначальная настройка
 fetchExchangeRate();
 chrome.alarms.create('updateRate', { periodInMinutes: 60 });
 
-// Mesaj dinleyici (popup'tan gelen talepler için)
+// Обработчик сообщений (для запросов из popup)
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'updateRate') {
     fetchExchangeRate().then(rate => {
       sendResponse({ success: true, rate: rate });
     });
-    return true; // Async response için
+    return true; // Для асинхронного ответа
   }
 });

@@ -1,51 +1,51 @@
-# AV.BY Currency Converter
+# AV.BY Конвертер Валют
 
-Chrome extension that automatically converts Belarus Ruble (BYN) prices to US Dollars (USD) on av.by website.
+Расширение для Chrome, которое автоматически конвертирует цены из белорусских рублей (BYN) в доллары США (USD) на сайте av.by.
 
-![Version](https://img.shields.io/badge/version-1.5-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+## 🌟 Возможности
 
-## 🌟 Features
+- ✅ Автоматическая конвертация цен из BYN в USD
+- ✅ Актуальные курсы валют (обновление каждый час)
+- ✅ Кнопка ручного обновления курса
+- ✅ Отображение как оригинальной, так и конвертированной цены
+- ✅ Чистый и простой интерфейс
+- ✅ Без сбора данных, без отслеживания
 
-- ✅ Automatic price conversion from BYN to USD
-- ✅ Real-time exchange rates (updated hourly)
-- ✅ Manual rate refresh button
-- ✅ Shows both original and converted prices
-- ✅ Clean and simple interface
-- ✅ No data collection, no tracking
+## 🚀 Установка
 
-## 📸 Screenshots
+1. Скачайте этот проект (зеленая кнопка Code → Download ZIP)
+2. Распакуйте ZIP-архив
+3. Откройте Chrome и перейдите на `chrome://extensions/`
+4. Включите "Режим разработчика" (справа вверху)
+5. Нажмите "Загрузить распакованное расширение"
+6. Выберите папку с расширением
+7. Готово! Зайдите на av.by, цены будут отображаться в USD
 
-Automatically converts prices on av.by:
+## 📋 Использование
 
-[Ekran görüntüsü buraya]
+1. Установите расширение
+2. Зайдите на [av.by](https://av.by)
+3. Все цены автоматически отображаются в USD
+4. Наведите курсор на цену → увидите оригинальную цену в BYN и текущий курс
+5. Нажмите на иконку расширения → увидите текущий курс и сможете обновить его вручную
 
-## 🚀 Installation
+## 📝 История версий
 
-### Method 1: Chrome Web Store
-Coming soon...
+### v1.6 (текущая)
+- ✅ Полная русификация интерфейса
+- ✅ Исправлено отображение курса ($1 = X BYN)
+- ✅ Добавлена кнопка ручного обновления
 
-### Method 2: Manual Installation (Developer Mode)
+### v1.5
+- Исправления и улучшения
 
-1. Download or clone this repository
-2. Open Chrome and go to `chrome://extensions/`
-3. Enable "Developer mode" (top right)
-4. Click "Load unpacked"
-5. Select the extension folder
-6. Done! Visit av.by to see prices in USD
+### v1.0
+- Первый релиз
 
-## 📋 Usage
+## 📄 Лицензия
 
-1. Install the extension
-2. Visit [av.by](https://av.by)
-3. All prices automatically displayed in USD
-4. Hover over prices to see original BYN amount and exchange rate
-5. Click extension icon to see current rate and manually refresh
+MIT License - свободно используйте и модифицируйте!
 
-## 🔧 Tech Stack
+---
 
-- JavaScript (Vanilla)
-- Chrome Extension Manifest V3
-- Exchange Rate API
-
-## 📦 Project Structure
+Сделано с ❤️ для международных покупателей автомобилей

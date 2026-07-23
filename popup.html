@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <style>
     body {
       width: 320px;
@@ -81,20 +82,20 @@
   </style>
 </head>
 <body>
-  <h3>💱 BYN → USD Dönüştürücü <span class="version">v1.5</span></h3>
+  <h3>💱 Конвертер BYN → USD <span class="version">v1.7</span></h3>
   
   <div class="rate-info">
-    <div class="rate-label">Güncel Döviz Kuru</div>
+    <div class="rate-label">Текущий курс валют</div>
     <div class="rate"><span class="rate-small">$1 =</span> <span id="rate">...</span> <span class="rate-small">BYN</span></div>
   </div>
   
-  <button id="refresh">🔄 Kuru Yenile</button>
+  <button id="refresh">🔄 Обновить курс</button>
   
-  <div class="update-time" id="updateTime">Yükleniyor...</div>
+  <div class="update-time" id="updateTime">Загрузка...</div>
   
   <div class="info">
-    ✓ av.by sitesindeki fiyatlar otomatik USD'ye çevrilir<br>
-    ✓ Kur her saat başı güncellenir
+    ✓ Цены на av.by автоматически конвертируются в USD<br>
+    ✓ Курс обновляется каждый час
   </div>
   
   <script src="popup.js"></script>
